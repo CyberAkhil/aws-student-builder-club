@@ -1,4 +1,16 @@
 function showApplication() {
+  if (staticSite) {
+    openPanel(
+      'Recruitment',
+      'How to join',
+      `<p>Choose a domain: Technical, Social Media or Content Writer.</p>
+       <p>Students in years 1–4 need their enrollment number, branch, email, phone number and a PDF resume up to 5 MB.</p>
+       <p>This preview does not accept applications. Submissions require the club server.</p>
+       <a class="primary" href="#about">Explore domains</a>`,
+    );
+    $('#detail a').onclick = () => modal.close();
+    return;
+  }
   if (location.protocol === 'file:') {
     openPanel(
       'Recruitment',

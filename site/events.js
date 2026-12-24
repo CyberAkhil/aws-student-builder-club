@@ -172,7 +172,7 @@ eventTabs.forEach((tab, index) => {
   };
 });
 
-if (location.protocol === 'file:') renderCalendar([]);
+if (staticSite || location.protocol === 'file:') renderCalendar([]);
 else {
   loadCalendar();
   window.addEventListener('focus', () => {

@@ -2,6 +2,12 @@
 
 A responsive student club website built with HTML, CSS, JavaScript and SVG. The club name and institute come from the brief and supplied poster. Club activities, dates, venues and reviews are illustrative. This prototype does not announce official events. The three learning links lead to official AWS sites.
 
+## Live website
+
+[Open the GitHub Pages website](https://cyberakhil.github.io/aws-student-builder-club/)
+
+The Pages workflow publishes the frontend from `site/` on changes to main. It includes sample events, galleries, calendar downloads, learning resources and recruitment requirements. Run the Python server for application uploads, Excel reports, admin access and subscriptions.
+
 ## Run locally
 
 On Windows with Python 3.11 or newer, extract the project and double-click **Start-Club.cmd**. It installs missing packages and opens http://127.0.0.1:8765/. Keep the server running. Press Ctrl+C in its terminal to stop it.
