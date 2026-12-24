@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AWS Student Builder Club | SATI Vidisha</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="content.js" defer></script>
+    <script src="club.js" defer></script>
+    <script src="events.js" defer></script>
+    <script src="recruitment.js" defer></script>
+    <script src="subscriptions.js" defer></script>
+  </head>
+  <body>
+    <header id="home">
+      <div class="wrap bar">
+        <a class="brand" href="#home" aria-label="AWS Student Builder Club home">
+          <svg width="68" height="46" viewBox="-2 0 66 45" aria-hidden="true">
+            <text
+              x="1"
+              y="28"
+              fill="white"
+              font-family="Arial"
+              font-size="34"
+              letter-spacing="-1"
+              textLength="56"
+              lengthAdjust="spacingAndGlyphs"
+            >
+              aws
+            </text>
+            <path
+              fill="#ff9900"
+              d="M2 31Q26 44 53 32Q28 52 2 31M46 31Q53 27 58 30Q58 36 52 39L55 32Z"
+            />
+          </svg>
+          <div>
+            Student Builder Club
+            <small>SATI Vidisha</small>
+          </div>
+        </a>
+        <nav id="nav">
+          <a href="#home">Home</a>
+          <a href="#events">Events</a>
+          <a href="#about">About</a>
+          <a href="#resources">Resources</a>
+        </nav>
+        <button class="primary join" data-join>
+          <img class="icon" src="icons/user-plus.svg" alt="" />
+          Apply Now
+        </button>
+        <button id="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false">
+          <img class="icon" src="icons/menu.svg" alt="" />
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap intro">
+          <div class="copy">
+            <div class="kicker">Samrat Ashok Technological Institute, Vidisha</div>
+            <h1>
+              AWS Student
+              <br />
+              <em>Builder Club</em>
+            </h1>
+            <p>
+              Learn cloud computing with fellow students at SATI. Join hands-on AWS workshops, build
+              projects with mentors, and share your work on campus.
+            </p>
+            <div class="actions">
+              <a class="primary" href="#events">
+                <img class="icon" src="icons/calendar-days.svg" alt="" />
+                Explore Events
+              </a>
+              <a class="outline" href="#about">
+                <img class="icon" src="icons/users-round.svg" alt="" />
+                About Us
+              </a>
+            </div>
+          </div>
+          <div
+            class="cloud"
+            role="img"
+            aria-label="AWS laptop surrounded by five technical topics"
+          ></div>
+        </div>
+        <div class="benefits wrap">
+          <div>
+            <img class="icon" src="icons/users.svg" alt="" />
+            Learn Together
+          </div>
+          <div>
+            <img class="icon" src="icons/rocket.svg" alt="" />
+            Build Projects
+          </div>
+          <div>
+            <img class="icon" src="icons/handshake.svg" alt="" />
+            Get Mentored
+          </div>
+          <div>
+            <img class="icon" src="icons/trophy.svg" alt="" />
+            Showcase & Grow
+          </div>
+        </div>
+      </section>
+      <section id="events" class="wrap block" aria-labelledby="events-title">
+        <div class="kicker">Sample calendar · 2027 · IST</div>
+        <h2 id="events-title">Events &amp; Workshops</h2>
+        <div class="event-tools">
+          <div role="tablist" aria-label="Events">
+            <button role="tab" id="upcoming-tab" aria-selected="true" aria-controls="upcoming">
+              <img class="icon" src="icons/calendar-clock.svg" alt="" />
+              Upcoming
+            </button>
+            <button
+              role="tab"
+              id="past-tab"
+              aria-selected="false"
+              aria-controls="past"
+              tabindex="-1"
+            >
+              <img class="icon" src="icons/history.svg" alt="" />
+              Past
+            </button>
+          </div>
+          <button aria-controls="cards" class="more" id="more" aria-expanded="false">
+            <span>View all events</span>
+            <img class="icon" src="icons/chevron-down.svg" alt="" />
+          </button>
+        </div>
+        <div role="tabpanel" id="upcoming" aria-labelledby="upcoming-tab">
+          <p hidden id="empty-events">
+            No upcoming events yet. Subscribe for the next announcement.
+          </p>
+          <div class="grid" id="cards"></div>
+        </div>
+        <div role="tabpanel" id="past" aria-labelledby="past-tab" hidden>
+          <p>Sample recaps, stock photos and fictional student reviews.</p>
+          <div class="grid" id="recaps"></div>
+        </div>
+        <div class="heading subscribe-box">
+          <div>
+            <h3>Get event updates</h3>
+            <p>New events and schedule changes, straight to your inbox.</p>
+          </div>
+          <button id="subscribe" class="outline">
+            <img class="icon" src="icons/mail.svg" alt="" />
+            Subscribe
+          </button>
+        </div>
+      </section>
+      <section class="wrap block" id="about">
+        <div class="kicker">About the club</div>
+        <h2>AWS Student Builder Club at SATI</h2>
+        <p>
+          We’re a student community at Samrat Ashok Technological Institute, Vidisha. We run AWS
+          workshops, build projects and share what we learn. You can join the technical team, manage
+          our social channels or write for the club.
+        </p>
+        <div id="domains"></div>
+      </section>
+      <section id="resources">
+        <div class="wrap block">
+          <div class="kicker">Start learning</div>
+          <h2>AWS learning resources</h2>
+          <div class="grid">
+            <a href="https://aws.amazon.com/education/awseducate/">
+              <img class="icon" src="icons/graduation-cap.svg" alt="" />
+              <b>
+                AWS Educate
+                <img class="icon" src="icons/arrow-up-right.svg" alt="" />
+              </b>
+              Practice cloud basics in guided labs designed for beginners.
+            </a>
+            <a href="https://skillbuilder.aws/">
+              <img class="icon" src="icons/book-open.svg" alt="" />
+              <b>
+                AWS Skill Builder
+                <img class="icon" src="icons/arrow-up-right.svg" alt="" />
+              </b>
+              Find self-paced courses and prepare for an AWS certification.
+            </a>
+            <a href="https://aws.amazon.com/getting-started/">
+              <img class="icon" src="icons/square-terminal.svg" alt="" />
+              <b>
+                AWS tutorials
+                <img class="icon" src="icons/arrow-up-right.svg" alt="" />
+              </b>
+              Follow a step-by-step guide to build your first AWS project.
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="wrap block heading">
+        <div>
+          <div class="kicker">Club recruitment</div>
+          <h2>Join the club</h2>
+          <p>Choose a domain and submit your application.</p>
+        </div>
+        <button class="primary" data-join>
+          <img class="icon" src="icons/user-plus.svg" alt="" />
+          Apply Now
+        </button>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap heading">
+        AWS Student Builder Club · SATI Vidisha
+        <a href="/admin">Event admin</a>
+        <a href="#home">
+          Back to top
+          <img class="icon" src="icons/arrow-up.svg" alt="" />
+        </a>
+      </div>
+    </footer>
+    <template id="application-template">
+      <p>
+        The club will store your details to review your application and contact you about
+        recruitment.
+      </p>
+      <form class="application" method="post" enctype="multipart/form-data">
+        <label>
+          Full name
+          <input
+            name="name"
+            autocomplete="name"
+            required
+            maxlength="70"
+            pattern=".*\S.*"
+            placeholder="Full name"
+          />
+        </label>
+        <label>
+          Enrollment number
+          <input
+            name="enrollment"
+            required
+            maxlength="40"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="As on your college ID"
+          />
+        </label>
+        <label>
+          Email address
+          <input
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+            placeholder="you@example.com"
+          />
+        </label>
+        <label>
+          Phone number
+          <input
+            required
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            maxlength="24"
+            placeholder="+91 98765 43210"
+          />
+        </label>
+        <label>
+          Year of study
+          <select name="year" required>
+            <option value="">Choose year</option>
+            <option>1st year</option>
+            <option>2nd year</option>
+            <option>3rd year</option>
+            <option>4th year</option>
+          </select>
+        </label>
+        <label>
+          Branch
+          <input name="branch" required maxlength="100" placeholder="e.g. CSE, IT, Civil" />
+        </label>
+        <label class="wide">
+          Club domain
+          <select name="domain" required>
+            <option value="">Choose a domain</option>
+          </select>
+        </label>
+        <label class="wide">
+          Resume
+          <span>(required · PDF up to 5 MB)</span>
+          <input name="resume" type="file" required accept=".pdf,application/pdf" />
+        </label>
+        <p role="alert"></p>
+        <button class="primary">Submit application</button>
+      </form>
+    </template>
+    <dialog aria-labelledby="title">
+      <button class="close" aria-label="Close">
+        <img class="icon" src="icons/x.svg" alt="" />
+      </button>
+      <div class="kicker" id="tag"></div>
+      <h2 id="title"></h2>
+      <div id="detail"></div>
+    </dialog>
+  </body>
+</html>

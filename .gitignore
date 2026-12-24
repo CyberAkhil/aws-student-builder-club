@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+node_modules/
+*.zip
+*.sqlite3*
+Applications.xlsx
+Resumes/
+Admin-Key.txt
+smtp.json
+.env
+.env.*
+smtp.tmp
+~$*.xlsx
+
+# Local browser screenshots
+/1366.png
+/390.png
+/apply.png
+/events-*.png

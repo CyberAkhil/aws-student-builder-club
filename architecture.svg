@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 715" width="1040" height="715" role="img" aria-labelledby="title">
+<title id="title">Proposed AWS Student Builder Club hosting architecture</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#355275"/></marker></defs>
+<rect width="1040" height="715" fill="#f5f8fc"/>
+<g font-family="Arial,sans-serif" fill="#101e35">
+<rect width="1040" height="84" fill="#091529"/>
+<text x="35" y="53" font-size="29" font-weight="bold" fill="white">AWS Student Builder Club</text>
+<text x="1000" y="51" text-anchor="end" font-size="19" fill="#ffac33">Proposed static hosting</text>
+<rect x="330" y="110" width="685" height="202" rx="18" fill="#e4eef9" stroke="#7495b7" stroke-dasharray="6 4"/>
+<text x="355" y="142" font-size="16" font-weight="bold">AWS Cloud</text>
+<g fill="white" stroke-width="2">
+<rect x="26" y="172" width="200" height="120" rx="13" stroke="#496882"/>
+<rect x="356" y="172" width="236" height="120" rx="13" stroke="#7548c3"/>
+<rect x="777" y="172" width="212" height="120" rx="13" stroke="#33824d"/>
+<rect x="356" y="336" width="236" height="62" rx="13" stroke="#d07a05"/>
+</g>
+<g text-anchor="middle" font-size="16">
+<g font-size="20" font-weight="bold"><text x="126" y="210">Student browser</text><text x="474" y="210">Amazon CloudFront</text><text x="883" y="210">Amazon S3</text><text x="474" y="374">Club maintainer</text></g>
+<text x="126" y="241">Calendar download</text><text x="126" y="265">Recruitment form</text>
+<text x="474" y="241">HTTPS endpoint</text><text x="474" y="265">Edge cache</text>
+<text x="883" y="241">Private bucket</text><text x="883" y="265">Static site files</text>
+<path d="M228 232H354M594 232H775" fill="none" stroke="#355275" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M592 367H883V295" fill="none" stroke="#355275" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="291" y="219">HTTPS</text><text x="684" y="216">Cache miss</text><text x="684" y="260">OAC signed read</text><text x="736" y="355">AWS CLI upload</text>
+</g>
+<rect x="26" y="428" width="988" height="76" rx="12" fill="#e4eef9"/>
+<text x="46" y="457" font-weight="bold" font-size="18">Implemented locally</text>
+<text x="46" y="485" font-size="17">Browser â†’ POST /api/applications â†’ Python server â†’ SQLite â†’ Applications.xlsx (private folder)</text>
+<rect x="26" y="516" width="988" height="76" rx="12" fill="#ffeac9"/>
+<text x="46" y="545" font-weight="bold" font-size="18">Proposed AWS backend (outside the static hosting template)</text>
+<text x="46" y="573" font-size="17">CloudFront /api/* â†’ EC2 Python service â†’ Private EBS volume with SQLite and Excel report</text>
+<rect x="26" y="604" width="988" height="84" rx="12" fill="#e4eef9"/>
+<text x="46" y="634" font-weight="bold" font-size="18">Event notifications · sender configuration required</text>
+<text x="46" y="662" font-size="17">Admin saves event → SQLite queue → Python worker → SMTP over TLS → Confirmed subscribers</text>
+</g></svg>

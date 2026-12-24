@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Event admin | AWS Student Builder Club</title>
+    <link href="/style.css" rel="stylesheet" />
+    <script defer src="/admin.js"></script>
+    <link href="/admin.css" rel="stylesheet" />
+  </head>
+  <body>
+    <main>
+      <div class="row">
+        <a href="/#events">← Club events</a>
+        <button id="logout" hidden>Sign out</button>
+      </div>
+      <h2>Event admin</h2>
+      <section id="login">
+        <form method="post">
+          <label>
+            Admin key
+            <input type="password" name="key" autocomplete="current-password" required />
+          </label>
+          <button class="primary">Sign in</button>
+        </form>
+      </section>
+      <div id="panel" hidden>
+        <section>
+          <div class="row">
+            <h3>Email delivery</h3>
+            <button id="retry" hidden>Retry failed emails</button>
+          </div>
+          <p id="sender"></p>
+          <p id="stats"></p>
+        </section>
+        <section id="editor">
+          <div class="row">
+            <h3 id="edit-title">New event</h3>
+            <button id="reset">Clear form</button>
+          </div>
+          <form method="post" id="publish">
+            <input name="id" type="hidden" />
+            <label>
+              Event title
+              <input name="title" maxlength="90" required />
+            </label>
+            <div class="row">
+              <label>
+                Date (IST)
+                <input name="date" type="date" required />
+              </label>
+              <label>
+                Start time (IST)
+                <input name="time" type="time" required />
+              </label>
+              <label>
+                Minutes
+                <input name="duration" type="number" min="10" max="720" value="90" required />
+              </label>
+            </div>
+            <label>
+              Location or meeting link
+              <input name="venue" maxlength="120" required />
+            </label>
+            <label>
+              Category
+              <select name="category">
+                <option>Workshop</option>
+                <option>Hands-on lab</option>
+                <option>Tech talk</option>
+                <option>Meetup</option>
+                <option>Hackathon</option>
+              </select>
+            </label>
+            <label>
+              Description
+              <textarea rows="3" name="description" maxlength="650"></textarea>
+            </label>
+            <p>
+              Saving publishes this event and queues an email for every confirmed subscriber.
+              Changes also trigger an update.
+            </p>
+            <button class="primary">Save & notify subscribers</button>
+          </form>
+        </section>
+        <h3>Published events</h3>
+        <div id="list"></div>
+      </div>
+      <p id="notice" role="status"></p>
+    </main>
+  </body>
+</html>
