@@ -5,19 +5,10 @@ function showApplication() {
       'How to join',
       `<p>Choose a domain: Technical, Social Media or Content Writer.</p>
        <p>Students in years 1–4 need their enrollment number, branch, email, phone number and a PDF resume up to 5 MB.</p>
-       <p>This preview does not accept applications. Submissions require the club server.</p>
+       <p>Applications are not open yet.</p>
        <a class="primary" href="#about">Explore domains</a>`,
     );
     $('#detail a').onclick = () => modal.close();
-    return;
-  }
-  if (location.protocol === 'file:') {
-    openPanel(
-      'Recruitment',
-      'Open the club server',
-      `<p>Run Start-Club.cmd from the project folder to enable applications.</p>
-      <a class="primary" href="http://127.0.0.1:8765/#apply">Open application</a>`,
-    );
     return;
   }
   openPanel('Recruitment', 'Apply to the club', $('#application-template').innerHTML);
@@ -40,20 +31,11 @@ function showApplication() {
     submit.textContent = 'Submitting…';
     for (const field of form.elements) field.disabled = true;
     try {
-      const response = await fetch('/api/applications', {
-        method: 'POST',
-        body: payload,
-        signal: AbortSignal.timeout(60000),
+      const result = await requestClub('apply', {
+        ...Object.fromEntries(payload),
+        resume: await readPdf(resume),
       });
-      if (response.status === 413) {
-        alert.textContent = 'Choose a PDF up to 5 MB.';
-        return;
-      }
-      const result = await response.json();
-      if (!response.ok || !result.saved) {
-        alert.textContent = result.error || 'Could not save your application. Please try again.';
-        return;
-      }
+      if (!result.saved) throw new Error('Application was not saved.');
       if (!form.isConnected || !modal.open) return;
       $('#title').textContent = 'Application received';
       $('#detail').innerHTML =
@@ -61,8 +43,9 @@ function showApplication() {
       $('#detail bdi').textContent = result.id;
       $('#detail a').onclick = () => modal.close();
       $('#detail a').focus();
-    } catch {
-      alert.textContent = 'Could not confirm your submission. Check the connection and retry here.';
+    } catch (error) {
+      alert.textContent =
+        error.message || 'Could not confirm your submission. Check the connection and retry here.';
     } finally {
       for (const field of form.elements) field.disabled = false;
       submit.textContent = 'Submit application';

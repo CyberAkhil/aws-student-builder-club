@@ -24,12 +24,12 @@
 <text x="291" y="219">HTTPS</text><text x="684" y="216">Cache miss</text><text x="684" y="260">OAC signed read</text><text x="736" y="355">AWS CLI upload</text>
 </g>
 <rect x="26" y="428" width="988" height="76" rx="12" fill="#e4eef9"/>
-<text x="46" y="457" font-weight="bold" font-size="18">Implemented locally</text>
-<text x="46" y="485" font-size="17">Browser â†’ POST /api/applications â†’ Python server â†’ SQLite â†’ Applications.xlsx (private folder)</text>
+<text x="46" y="457" font-weight="bold" font-size="18">Recruitment · Google integration</text>
+<text x="46" y="485" font-size="17">Browser → Apps Script → Google Sheets (applications) + private Drive folder (PDF resumes)</text>
 <rect x="26" y="516" width="988" height="76" rx="12" fill="#ffeac9"/>
-<text x="46" y="545" font-weight="bold" font-size="18">Proposed AWS backend (outside the static hosting template)</text>
-<text x="46" y="573" font-size="17">CloudFront /api/* â†’ EC2 Python service â†’ Private EBS volume with SQLite and Excel report</text>
+<text x="46" y="545" font-weight="bold" font-size="18">Event management</text>
+<text x="46" y="573" font-size="17">Event admin → Apps Script → Events sheet → Public calendar on GitHub Pages</text>
 <rect x="26" y="604" width="988" height="84" rx="12" fill="#e4eef9"/>
-<text x="46" y="634" font-weight="bold" font-size="18">Event notifications · sender configuration required</text>
-<text x="46" y="662" font-size="17">Admin saves event → SQLite queue → Python worker → SMTP over TLS → Confirmed subscribers</text>
+<text x="46" y="634" font-weight="bold" font-size="18">Email updates · Google account authorization required</text>
+<text x="46" y="662" font-size="17">Outbox sheet → Apps Script time trigger → MailApp → Confirmed subscribers</text>
 </g></svg>

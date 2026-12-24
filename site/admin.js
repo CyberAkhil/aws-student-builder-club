@@ -1,33 +1,25 @@
 const $ = (s) => document.querySelector(s);
 const editor = $('#publish');
 const notice = (text) => ($('#notice').textContent = text);
-async function api(path, data) {
-  const response = await fetch(
-    '/api/' + path,
-    data
-      ? {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
-        }
-      : {},
-  );
-  if (response.status === 401) {
-    $('#login').hidden = false;
-    $('#panel').hidden = $('#logout').hidden = true;
-    throw new Error(path === 'admin/login' ? 'Invalid admin key.' : '');
+// The key stays in this tab's memory and is cleared on reload.
+let adminKey = '';
+async function adminRequest(action, data = {}) {
+  try {
+    return await requestClub(action, { ...data, key: adminKey });
+  } catch (error) {
+    if (error.unauthorized) {
+      adminKey = '';
+      $('#login').hidden = false;
+      $('#panel').hidden = $('#logout').hidden = true;
+    }
+    throw error;
   }
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error || 'Request failed');
-  return result;
 }
 async function refreshStatus() {
-  const info = await api('admin/status');
+  const info = await adminRequest('status');
   $('#panel').hidden = $('#logout').hidden = false;
   $('#login').hidden = true;
-  $('#sender').textContent = info.mail
-    ? 'SMTP configured. Accepted means handed to the mail server.'
-    : 'Sender not configured. Messages are queued until SMTP is set up.';
+  $('#sender').textContent = 'Google Mail processes queued messages every five minutes.';
   const q = info.queue;
   $('#stats').textContent =
     `${info.subscribers} confirmed · ${info.waiting} awaiting confirmation · ${q.pending || 0} queued · ${q.accepted || 0} accepted · ${q.failed || 0} failed`;
@@ -40,7 +32,7 @@ function resetEditor() {
 }
 async function refresh() {
   await refreshStatus();
-  const data = await api('events');
+  const data = await requestClub('events');
   $('#list').textContent = data.events.length ? '' : 'No events published yet.';
   for (const item of data.events) {
     const article = document.createElement('article');
@@ -66,13 +58,17 @@ for (const form of document.forms) {
     const button = form.querySelector('button');
     button.disabled = true;
     try {
-      const reply = await api(
-        form === editor ? 'admin/events' : 'admin/login',
-        Object.fromEntries(new FormData(form)),
-      );
-      if (form !== editor) form.reset();
+      const fields = Object.fromEntries(new FormData(form));
+      let message = '';
+      if (form === editor) {
+        const reply = await adminRequest('saveEvent', fields);
+        message = reply.message;
+      } else {
+        adminKey = fields.key.trim();
+        form.reset();
+      }
       resetEditor();
-      notice(reply.message || '');
+      notice(message);
       await refresh();
     } catch (err) {
       notice(err.message || 'Please sign in again.');
@@ -82,15 +78,13 @@ for (const form of document.forms) {
   };
 }
 $('#reset').onclick = resetEditor;
-$('#logout').onclick = async () => {
-  await api('admin/logout', {});
-  location.reload();
-};
+$('#logout').onclick = () => location.reload();
 $('#retry').onclick = async () => {
-  await api('admin/retry', {});
-  await refreshStatus();
+  try {
+    await adminRequest('retry');
+    await refreshStatus();
+  } catch (error) {
+    notice(error.message);
+  }
 };
-refresh().catch((err) => notice(err.message));
-setInterval(() => {
-  if (!$('#panel').hidden) refreshStatus().catch((err) => notice(err.message));
-}, 10000);
+if (staticSite) notice('Connect the Apps Script web app first.');

@@ -1,9 +1,8 @@
 const $ = (selector) => document.querySelector(selector);
-const staticSite = document.documentElement.hasAttribute('data-static');
 
 if (staticSite) {
   $('.subscribe-box').remove();
-  $('footer a[href="/admin"]').remove();
+  $('footer a[href="admin.html"]').remove();
   $('#contact p').textContent = 'Explore the three domains and see what you need to apply.';
   for (const button of document.querySelectorAll('[data-join]')) {
     button.lastChild.textContent = 'How to join';

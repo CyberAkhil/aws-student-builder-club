@@ -4,12 +4,13 @@ const assert = require('node:assert');
   const b = await chromium.launch({ channel: 'msedge' });
   try {
     const p = await b.newPage();
+    const google = await require('./test-google.cjs')(p);
     p.on('pageerror', console.error);
     await p.setContent('<h1>Test applicant</h1>');
     const resume = await p.pdf();
     for (const width of [1366, 390, 320, 810, 951, 1024]) {
       await p.setViewportSize({ width, height: 900 });
-      await p.goto('http://127.0.0.1:18765/');
+      await p.goto(require('node:url').pathToFileURL(process.cwd() + '/site/index.html').href);
       await p.evaluate(() =>
         Promise.all([
           document.fonts.ready,
@@ -120,8 +121,13 @@ const assert = require('node:assert');
       await p.waitForSelector('#detail bdi', { timeout: 5000 });
       assert.equal(await p.textContent('#title'), 'Application received');
       await p.click('dialog a');
+      const row = google.sheets.Applications.rows.at(-1);
+      assert.equal(row[5], '00CS' + width);
+      assert.equal(row[8], '+91 90000 00000');
+      assert.equal(row[9], 'https://example.com/test.pdf');
       console.log(width, 'passed');
     }
+    assert.equal(google.files.length, 6);
   } finally {
     await b.close();
   }

@@ -99,9 +99,8 @@ function renderCalendar(published) {
 }
 async function loadCalendar() {
   try {
-    const res = await fetch('/api/events');
-    if (!res.ok) throw new Error();
-    renderCalendar((await res.json()).events);
+    const result = await requestClub('events');
+    renderCalendar(result.events);
   } catch {
     $('#empty-events').hidden = false;
     $('#empty-events').textContent = 'Could not load events. Please reload the page.';
@@ -172,7 +171,7 @@ eventTabs.forEach((tab, index) => {
   };
 });
 
-if (staticSite || location.protocol === 'file:') renderCalendar([]);
+if (staticSite) renderCalendar([]);
 else {
   loadCalendar();
   window.addEventListener('focus', () => {

@@ -1,100 +1,43 @@
-# AWS Student Builder Club | SATI Vidisha
+# AWS Student Builder Club • SATI Vidisha
 
-A responsive student club website built with HTML, CSS, JavaScript and SVG. The club name and institute come from the brief and supplied poster. Club activities, dates, venues and reviews are illustrative. This prototype does not announce official events. The three learning links lead to official AWS sites.
+[Open the website](https://cyberakhil.github.io/aws-student-builder-club/) · [AWS architecture diagram](architecture.svg)
 
-## Live website
+Task 1 is a responsive club website built with HTML, CSS and plain JavaScript. It has upcoming workshops, calendar downloads, a past event gallery, reviews, three recruitment domains and official AWS learning links. The sample chapter schedule, reviews and locations are illustrative.
 
-[Open the GitHub Pages website](https://cyberakhil.github.io/aws-student-builder-club/)
+## Run the site
 
-The Pages workflow publishes the frontend from `site/` on changes to main. It includes sample events, galleries, calendar downloads, learning resources and recruitment requirements. Run the Python server for application uploads, Excel reports, admin access and subscriptions.
+Open `site/index.html` directly for a frontend preview. No build step or Python installation is required. GitHub Actions publishes the contents of `site/` on changes to main.
 
-## Run locally
+When `site/google.js` has no deployment URL, the site shows the sample schedule and recruitment requirements. It hides subscriptions and the admin link. To accept real data, connect the Google account that will own the club records.
 
-On Windows with Python 3.11 or newer, extract the project and double-click **Start-Club.cmd**. It installs missing packages and opens http://127.0.0.1:8765/. Keep the server running. Press Ctrl+C in its terminal to stop it.
+## Connect Google Apps Script
 
-Alternatively run the following from the project directory.
+1. Create a standalone project at [Apps Script](https://script.google.com/). Replace the starting code with [Code.gs](apps-script/Code.gs). Change WEBSITE only if the public site URL changes.
+2. Save and run `setup` once. Review the permissions for Sheets, Drive, sending mail and the time trigger. The execution log gives the private Sheet URL. The script creates the private résumé folder separately and stores its ID and the admin key under Project Settings → Script Properties.
+3. Choose Deploy → New deployment → Web app. Run as the owner, with access for Anyone if allowed by the college. This makes the form endpoint public. Keep the spreadsheet, script project and folder private.
+4. Put only the deployed /exec URL in `scriptUrl` in [google.js](site/google.js). Publish the change to GitHub Pages. To release later script changes, edit the existing deployment and select a new version.
+5. Use the footer’s Event admin link and the ADMIN_KEY from Script Properties. The key stays in memory until sign-out or reload. Never commit it.
 
-```powershell
-python -m pip install -r requirements.txt
-python server.py
-```
+## Data flow
 
-Use http://127.0.0.1:8765/ on this computer. Opening index.html directly or using static hosting alone cannot handle applications.
+- Applications require full name, enrollment number, email, phone, year 1–4, branch, domain and one PDF résumé up to 5 MB. Each application gets an ID and an IST timestamp. The Applications tab links to its private Drive file. Download an Excel copy from Google Sheets using File → Download → Microsoft Excel. PDF checks do not scan for malware.
+- The first published event replaces the sample upcoming list. Event times are entered in IST. Visitors can download a calendar file. Past events appear after the scheduled end.
+- Only confirmed subscribers get announcements. Recruitment does not subscribe anyone. A time trigger processes the Outbox every five minutes, subject to the sender's quota. Each message has an unsubscribe link. Accepted means handed to Google Mail. Use the admin panel to retry failed sends.
+- A public deployment consumes the owner's storage and mail quota. Monitor usage and add abuse protection before wider distribution. The site does not import previous local records.
 
-## Event admin and subscriptions
+## Code map
 
-Open http://127.0.0.1:8765/admin and paste the private key from **%LOCALAPPDATA%\SATI-Cloud-Club\Admin-Key.txt**. A key is created on first launch. Keep it out of the project and sign out after use. Restarting the service ends current sessions.
+- [index.html](site/index.html), [style.css](site/style.css) and [club.js](site/club.js) define the layout, navigation and dialogs.
+- [content.js](site/content.js) holds sample content. [events.js](site/events.js) renders cards, galleries and calendar downloads.
+- [recruitment.js](site/recruitment.js), [subscriptions.js](site/subscriptions.js) and [admin.js](site/admin.js) call the shared Google client.
+- [Code.gs](apps-script/Code.gs) contains the server-side JavaScript for Sheets, Drive, MailApp and admin checks.
 
-Enter an event title, future date and time in IST, duration, location, category and description. **Save & notify subscribers** publishes the event, replacing the sample upcoming schedule. Edit an existing entry to change its details. Unchanged saves do not trigger emails. Expired events move to Past. Event covers are illustrative. Event data, subscriptions and the mail queue use the local SQLite database.
+## Proposed AWS hosting
 
-Visitors select **Subscribe** under Events. Confirmation is required before future event mail is queued. Applications do not subscribe anyone. Each message goes to one recipient and includes an unsubscribe link. The admin panel shows confirmation and delivery counts. SMTP acceptance does not prove inbox delivery.
+[hosting.yaml](hosting.yaml) defines a private S3 bucket and a CloudFront distribution. A maintainer would upload only the contents of site/ to S3. CloudFront would serve the files over HTTPS and sign origin requests using Origin Access Control. Apps Script would continue to handle form and event data. The AWS stack has not been deployed.
 
-### Enable email
+## Tests and credits
 
-Local use requires no credentials. Without SMTP, confirmation messages remain queued. To reach external subscribers, first deploy the Python service behind a public HTTPS URL, including the website and API. The URL must reach the same event database. Localhost links only work on the server computer.
+With Node.js, Microsoft Edge and Playwright installed, run `node check.cjs` and `node event-check.cjs`. These tests use [in-memory Google services](test-google.cjs) with the real script handlers. They cover six viewport widths, applications, PDF uploads, events, subscriptions and email logic. They do not prove live Google authorization or inbox delivery.
 
-On the server run `python setup_mail.py`. Enter the SMTP host, port 465 or 587, username, sender address, public HTTPS URL and dedicated SMTP credential. The script writes a plaintext smtp.json in the private application data directory. Restrict access to it. Never commit or share it. Typing ENABLE lets the running worker process pending messages. Remove the configuration from the data directory to pause delivery. The worker checks for updates every five seconds, retries transient failures and exposes a retry action after five failed attempts. Run one server instance per database.
-
-## Recruitment records
-
-The server validates the full name, enrollment number, email, year of study, branch, club domain and required phone number, records an ID and IST timestamp in SQLite and regenerates Excel. Confirmation follows the database commit. Retrying from the same form reuses the submission ID.
-
-Select 1st, 2nd, 3rd or 4th year. A resume is required. Attach one PDF of up to 5 MB. The server checks the file extension, size and PDF markers. This is not a malware scan. The Resume column links to the uploaded file in the private Resumes folder alongside the workbook. Keep that folder with the workbook when moving or backing it up.
-
-Open **%LOCALAPPDATA%\SATI-Cloud-Club\Applications.xlsx** in Explorer. If Excel locks the workbook, close it. The server retries every five seconds and on startup. Reopen it to see updates. Save manual edits in a separate copy because the report is regenerated. Back up applications.sqlite3 in the same directory. Both files contain personal information. Keep them private. Neither file is served by the website or included in the ZIP.
-
-## Using the website
-
-1. Open **Events**. The **Upcoming** tab opens by default. Select **View all events** to expand the list from three to six.
-2. Open a card and select **Add to calendar** to download a sample .ics file. All events run from 2 to 3:30 pm India Standard Time. Importing the file is optional.
-3. Switch to the **Past** tab in **Events** and choose any recap. Browse three illustrative photos and two fictional reviews per event. The About section introduces the club and three domains — Technical, Social Media and Content Writer.
-4. Follow **Learning resources** for AWS Educate, Skill Builder and tutorials. These external sites require internet access.
-5. Choose **Apply Now**, complete the required fields and submit to receive a reference number. This creates a real record.
-
-## Project files
-
-- [index.html](site/index.html) contains the navigation, introduction, resources and recruitment sections.
-- [style.css](site/style.css) controls layout and responsive behavior. Montserrat ([license](site/Heading-License.txt)) and Plus Jakarta Sans are bundled under the [SIL Open Font License](site/Font-License.txt).
-- [content.js](site/content.js) holds the sample events, recaps and domain descriptions. [events.js](site/events.js) renders the calendar, galleries and reviews and converts IST to UTC for calendar downloads.
-- [club.js](site/club.js) manages navigation and dialogs. [recruitment.js](site/recruitment.js) submits applications. [subscriptions.js](site/subscriptions.js) handles email preferences.
-- [server.py](server.py) serves the site and saves applications. [workbook.py](workbook.py) builds the Excel report. [settings.py](settings.py) defines local paths and upload limits.
-- [admin.js](site/admin.js) runs the event editor. [club_events.py](club_events.py) handles admin access, calendar changes, subscriptions and queued email.
-- The hero uses the supplied [recruitment poster](site/poster.png). [Lucide icons](https://lucide.dev/) are bundled with their [license](site/Icons-License.txt).
-- Event covers and galleries use [Unsplash](https://unsplash.com/license) stock photography. They do not depict verified SATI events. Each filename in site/photos is the source ID at https://images.unsplash.com/photo-ID. Replace these images and the sampleRecaps entries in content.js with approved content before publication.
-- [verify.py](verify.py) runs [check.cjs](check.cjs) and [event-check.cjs](event-check.cjs) with an isolated server and temporary workbook. With Node.js and Microsoft Edge installed, run `npm install --no-save playwright` and then `python verify.py` from the project root.
-
-## Proposed AWS integration
-
-![Proposed hosting architecture](architecture.svg)
-
-The local website runs independently of AWS. [hosting.yaml](hosting.yaml) describes a proposed CloudFormation stack. It has been parsed locally but has not been deployed or tested on AWS.
-
-A maintainer uploads only the contents of site/ to a private Amazon S3 bucket. Students visit the Amazon CloudFront HTTPS address. CloudFront redirects HTTP, serves index.html at the root and caches the static assets. On a cache miss, CloudFront signs the S3 request using Origin Access Control (OAC). The bucket policy grants object reads to the specified distribution and public access is blocked. Calendar creation stays in the browser.
-
-**The template hosts only the frontend.** Route /admin and /api/* to the Python service for the complete site. Forward session cookies, disable caching for these paths, restrict admin access and configure the sender separately. Public recruitment would need an additional CloudFront origin for /api/* with POST enabled and caching disabled. The proposed EC2 service would store its SQLite database and Excel report on a private persistent EBS volume. Configure HTTPS, trusted host and proxy settings, origin checks, backups and abuse controls before launch. This extension is not deployed.
-
-This design uses S3 and CloudFront directly. AWS Amplify Hosting is an alternative for teams that want managed Git deployments. A separate Amplify app is unnecessary for this setup.
-
-## Optional static frontend deployment
-
-AWS usage may incur charges. Use an authorized AWS account with AWS CLI credentials, a configured region and permissions for CloudFormation, S3 and CloudFront. Review the template before deploying. Run these PowerShell commands from the extracted project directory, stopping if any command fails.
-
-```powershell
-aws cloudformation deploy --template-file hosting.yaml --stack-name cloud-club
-$outputs = (aws cloudformation describe-stacks --stack-name cloud-club --query "Stacks[0].Outputs" --output json | ConvertFrom-Json)
-$bucket = ($outputs | Where-Object OutputKey -eq Bucket).OutputValue
-$distribution = ($outputs | Where-Object OutputKey -eq Distribution).OutputValue
-$address = ($outputs | Where-Object OutputKey -eq Address).OutputValue
-aws s3 sync ./site "s3://$bucket/"
-Write-Output $address
-```
-
-Open the printed HTTPS address. Verify that the page loads, the calendar downloads and an anonymous request to the S3 object URL is denied. After edits, repeat the sync and run `aws cloudfront create-invalidation --distribution-id $distribution --paths "/*"` to refresh cached files.
-
-For cleanup, confirm the generated bucket contains only disposable demo files. Empty that bucket in the S3 console and delete the cloud-club stack in CloudFormation. Confirm stack deletion completes.
-
-See [AWS guidance on CloudFront origin access](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) and [managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html).
-
-## Verification
-
-The Edge test passed at 320, 390, 810, 951, 1024 and 1366 CSS pixels. It checks horizontal overflow, navigation, event tab switching by mouse and keyboard, expanded events, gallery cycling, review counts, resource and domain counts, calendar download and start time, empty form rejection and confirmed submissions. The Python test checks Excel rows, validation, restart, retry handling and recovery from a simulated file lock. The isolated tests also exercise admin publishing, location edits, confirmation, unsubscribe and separate email delivery using mocked SMTP. Live email delivery, physical devices, calendar imports and a live AWS deployment remain unverified.
+The hero uses the supplied poster. Event covers are illustrative [Unsplash photos](https://unsplash.com/license). Each filename in site/photos is the source ID at https://images.unsplash.com/photo-ID. Font and icon licenses are included in site/.
